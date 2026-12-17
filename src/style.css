@@ -1,0 +1,100 @@
+:root {
+  --ink: #1c2226;
+  --paper: #fbfaf7;
+  --line: #1c2226;
+  --quiet: #5d666c;
+  font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+/* The React version renders into #app. */
+#app { display: contents; }
+
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 18px; }
+#source {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1.5px solid var(--line);
+  font: 12px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  vertical-align: 2px;
+}
+
+button {
+  font: inherit;
+  border: 2px solid var(--line);
+  background: white;
+  color: var(--ink);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* A seat each, as on a call. */
+#seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+
+.seat {
+  margin: 0;
+  border: 2px solid var(--line);
+  background: var(--tint, white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  min-width: 0;
+}
+.seat.on { outline: 3px solid var(--line); outline-offset: 2px; }
+.seat smugshot-character { width: 96px; height: 96px; }
+.seat figcaption { text-align: center; line-height: 1.25; }
+.name { font-weight: 700; }
+.role, .status { display: block; font: 12px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--quiet); }
+.status { min-height: 1.4em; color: var(--ink); }
+
+/* The thread. */
+#thread {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  border: 2px solid var(--line);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.who { font-weight: 700; margin-right: 8px; }
+#thread p { display: inline; margin: 0; white-space: pre-wrap; }
+.question p { font-weight: 600; }
+.note { font: 13px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--quiet); }
+
+#composer { display: flex; gap: 8px; }
+#message {
+  flex: 1;
+  font: inherit;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  resize: none;
+}
+
+@media (max-width: 520px) {
+  body { padding: 10px; gap: 8px; }
+  #seats { gap: 4px; }
+  .seat { padding: 6px 2px; }
+  /* Smaller on a phone, and smaller still if there are many of them. */
+  .seat smugshot-character { width: min(64px, 100%); height: auto; aspect-ratio: 1; }
+  .role { display: none; }
+}

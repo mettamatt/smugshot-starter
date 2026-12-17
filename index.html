@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smugshot starter</title>
+    <link rel="icon" href="/favicon.svg">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>The team <span id="source"></span></h1>
+      <button id="again" type="button">Start over</button>
+    </header>
+    <section id="seats" aria-label="Who's here"></section>
+    <ol id="thread" aria-live="polite" aria-label="Thread"></ol>
+    <form id="composer">
+      <textarea id="message" rows="1" aria-label="Message" disabled></textarea>
+      <button id="send" disabled>Send</button>
+    </form>
+  </body>
+</html>
