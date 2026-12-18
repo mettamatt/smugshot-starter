@@ -37,7 +37,7 @@ export const agents: Agent[] = [
   {
     name: 'June',
     role: 'reviewer',
-    seed: 'june',
+    seed: 'june l',
     about: 'You review. Careful, dry and hard to impress. You check the work and say what is wrong.',
     tools: ['run_tests'],
   },
